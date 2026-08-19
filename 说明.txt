@@ -1,0 +1,12 @@
+鲸鱼娘桌宠 · 项目结构说明
+============================
+
+📁 01-win版_鲸鱼娘桌宠      Windows 成品：双击「鲸鱼娘桌宠.exe」即玩
+📁 02-mac版_鲸鱼娘桌宠      Mac 专用：在 Mac 上双击 .command 脚本运行/打包
+📄 pet.py 等源码            开发用源码（win/mac 通用，已做跨平台适配）
+
+给开发者：Windows 重新打包的方法
+--------------------------------
+python -m pip install pyinstaller
+python -m PyInstaller --noconfirm --clean --onefile --windowed --name 鲸鱼娘桌宠 pet.py
+（打包后把 exe 和「Windows养Deepseek鲸鱼娘*.png」图片放同一文件夹）
