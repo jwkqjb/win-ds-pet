@@ -5,7 +5,7 @@
 
 > 源码基于 `pet.py` 开发，Windows / macOS 通用，已做跨平台适配。
 
-![鲸鱼娘](Windows养Deepseek鲸鱼娘%20(1).png)
+![鲸鱼娘](Windows养Deepseek鲸鱼娘 (1).png)
 
 ## ✨ 功能
 
