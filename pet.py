@@ -245,14 +245,14 @@ class SpeechBubble(QLabel):
         QTimer.singleShot(0, lambda: self._fade_in())
 
     def _fade_in(self) -> None:
-        anim = QPropertyAnimation(self, b"windowOpacity")
+        anim = QPropertyAnimation(self, b"windowOpacity", self)
         anim.setDuration(180)
         anim.setStartValue(0.0)
         anim.setEndValue(1.0)
         anim.start(QPropertyAnimation.DeleteWhenStopped)
 
     def fade_out(self) -> None:
-        anim = QPropertyAnimation(self, b"windowOpacity")
+        anim = QPropertyAnimation(self, b"windowOpacity", self)
         anim.setDuration(260)
         anim.setStartValue(1.0)
         anim.setEndValue(0.0)
@@ -319,6 +319,12 @@ class DesktopPet(QWidget):
 
         # 台词气泡
         self.bubble = SpeechBubble()
+
+        # 气泡自动消失定时器（单发：每次说话重置，避免连续说话时
+        # 多个 fade_out 排队，把刚出现的新气泡提前隐藏）
+        self._bubble_hide_timer = QTimer(self)
+        self._bubble_hide_timer.setSingleShot(True)
+        self._bubble_hide_timer.timeout.connect(self.bubble.fade_out)
 
         # 闲置时偶尔冒泡
         self.idle_timer = QTimer(self)
@@ -505,17 +511,17 @@ class DesktopPet(QWidget):
     def speak_random(self) -> None:
         text = random.choice(SAYINGS)
         self.bubble.show_text(text, self._head_anchor())
-        QTimer.singleShot(3600, self.bubble.fade_out)
+        self._bubble_hide_timer.start(3600)
 
     def _idle_speak(self) -> None:
         if not self.bubble.isVisible() and not self._dragging:
             text = random.choice(IDLE_SAYINGS)
             self.bubble.show_text(text, self._head_anchor())
-            QTimer.singleShot(2200, self.bubble.fade_out)
+            self._bubble_hide_timer.start(2200)
 
     def _jump(self) -> None:
         """快速上下跳一下。"""
-        anim = QPropertyAnimation(self, b"pos")
+        anim = QPropertyAnimation(self, b"pos", self)
         anim.setDuration(360)
         start = self.pos()
         jump_h = max(20, int(self.height() * 0.9))
